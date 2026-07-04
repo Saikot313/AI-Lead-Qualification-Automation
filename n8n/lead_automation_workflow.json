@@ -1,0 +1,158 @@
+{
+  "name": "AI Lead Qualification & Auto-Response",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "1a1a1a1a-0000-0000-0000-000000000001",
+      "name": "Webhook - New Lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [260, 300],
+      "webhookId": "new-lead-webhook"
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8000/classify",
+        "method": "POST",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "name", "value": "={{$json.body.name}}" },
+            { "name": "email", "value": "={{$json.body.email}}" },
+            { "name": "message", "value": "={{$json.body.message}}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2b2b2b2b-0000-0000-0000-000000000002",
+      "name": "Classify Lead (FastAPI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "value": {
+            "Name": "={{$node[\"Webhook - New Lead\"].json.body.name}}",
+            "Email": "={{$node[\"Webhook - New Lead\"].json.body.email}}",
+            "Message": "={{$node[\"Webhook - New Lead\"].json.body.message}}",
+            "Label": "={{$json.label}}",
+            "Confidence": "={{$json.confidence}}",
+            "Timestamp": "={{$now}}"
+          }
+        }
+      },
+      "id": "3c3c3c3c-0000-0000-0000-000000000003",
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [740, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$node[\"Webhook - New Lead\"].json.body.email}}",
+        "subject": "Thanks for reaching out!",
+        "message": "={{$node[\"Classify Lead (FastAPI)\"].json.auto_reply}}",
+        "options": {}
+      },
+      "id": "4d4d4d4d-0000-0000-0000-000000000004",
+      "name": "Send Auto-Reply Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [980, 220],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_ME",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "leftValue": "={{$node[\"Classify Lead (FastAPI)\"].json.label}}",
+              "rightValue": "hot",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5e5e5e5e-0000-0000-0000-000000000005",
+      "name": "Is Hot Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [980, 400]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=🔥 New HOT lead!\\nName: {{$node[\"Webhook - New Lead\"].json.body.name}}\\nEmail: {{$node[\"Webhook - New Lead\"].json.body.email}}\\nMessage: {{$node[\"Webhook - New Lead\"].json.body.message}}\\nConfidence: {{$node[\"Classify Lead (FastAPI)\"].json.confidence}}",
+        "otherOptions": {}
+      },
+      "id": "6f6f6f6f-0000-0000-0000-000000000006",
+      "name": "Notify Slack (Hot Lead)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1220, 400],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_ME",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook - New Lead": {
+      "main": [[{ "node": "Classify Lead (FastAPI)", "type": "main", "index": 0 }]]
+    },
+    "Classify Lead (FastAPI)": {
+      "main": [[
+        { "node": "Log to Google Sheets", "type": "main", "index": 0 },
+        { "node": "Send Auto-Reply Email", "type": "main", "index": 0 },
+        { "node": "Is Hot Lead?", "type": "main", "index": 0 }
+      ]]
+    },
+    "Is Hot Lead?": {
+      "main": [
+        [{ "node": "Notify Slack (Hot Lead)", "type": "main", "index": 0 }],
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" }
+}

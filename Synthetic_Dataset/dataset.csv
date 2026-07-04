@@ -1,0 +1,44 @@
+message,label
+"Hi, I'm interested in your AI automation service. Can we schedule a call this week to discuss pricing?",hot
+"We need to automate our invoice processing workflow urgently. What's your availability and cost?",hot
+"Looking to hire an AI/automation agency for our company. Please send a proposal ASAP.",hot
+"Can you send me a quote for building an n8n workflow for our sales team? We want to start next month.",hot
+"I saw your portfolio and I'm ready to sign a contract. Please call me today.",hot
+"We have budget approved for automation tools this quarter, can we set up a demo?",hot
+"Interested in your services, please share pricing plans and next steps to get started.",hot
+"Our team wants to automate customer support replies, when can we talk?",hot
+"Please share more details about your automation packages, we might purchase soon.",hot
+"This looks great, how do we proceed to onboard your service for our business?",hot
+"Just browsing, might reach out later if we need something.",cold
+"Thanks for the info, we're not ready yet but will keep you in mind.",cold
+"Can you tell me more about what automation actually means? Just curious.",cold
+"Not sure if we need this right now, maybe in a few months.",cold
+"I was just researching options, no immediate plan to buy anything.",cold
+"Send me general information, no rush at all.",cold
+"We already have a similar tool, just exploring alternatives.",cold
+"Might be interested someday, nothing concrete right now.",cold
+"Just wanted to know if you do freelance work occasionally.",cold
+"Curious about your services but budget is not approved yet.",cold
+"Congratulations! You've won a free iPhone, click here to claim now!!!",spam
+"Make $5000 a week from home, no experience needed, click this link.",spam
+"Your account has been suspended, verify your details immediately at this link.",spam
+"Cheap loans available instantly, apply now with no documents required.",spam
+"Buy followers and likes instantly, cheapest price guaranteed, message now.",spam
+"Hot singles in your area want to chat with you now.",spam
+"You have been selected for a lottery prize, send your bank details.",spam
+"Get rich quick with crypto trading bot, guaranteed returns daily.",spam
+"Free gift card waiting for you, click before it expires.",spam
+"Work from home data entry job, earn cash daily, no skills needed.",spam
+"Hello, I would like to know if you offer AI chatbot development for e-commerce stores.",hot
+"We're comparing a few automation vendors, can you share your case studies?",hot
+"What's the turnaround time to build a lead automation system like this?",hot
+"I run a small business and want to automate WhatsApp replies, is that possible?",hot
+"Please schedule a discovery call, we are ready to move forward this week.",hot
+"Do you also handle Zapier integrations for CRM syncing?",hot
+"We need someone urgently to fix our broken automation pipeline, can you help this week?",hot
+"Not interested at the moment, please remove me from your list.",cold
+"I filled the form by mistake, please ignore this.",cold
+"Just testing your contact form, please disregard.",cold
+"Win a brand new car today, just fill this short survey.",spam
+"Limited time offer, 90% discount on all products, buy now before it's gone.",spam
+"URGENT: verify your payment info to avoid account closure within 24 hours.",spam
