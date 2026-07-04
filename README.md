@@ -125,21 +125,6 @@ File: `n8n/lead_automation_workflow.json`
 
 ---
 
-## What to say in your CV / portfolio
-
-> **AI-Powered Lead Qualification & Auto-Response System | n8n + FastAPI + scikit-learn**
-> - Built an automated workflow using n8n to capture, classify, and respond to incoming leads
->   using a custom ML classification model (TF-IDF + Logistic Regression) deployed via FastAPI
-> - Integrated Gmail, Google Sheets, and Slack APIs into the n8n pipeline for end-to-end lead
->   processing, logging, and real-time team notification
-> - Automated lead triage (Hot/Cold/Spam classification) and personalized auto-reply generation,
->   reducing manual response time
-
-This gives you a genuine, demoable project covering **exactly** the AI/Automations Engineer JD
-requirements: Python, ML, API integration, and n8n workflow automation.
-
----
-
 ## Folder structure
 ```
 lead-automation/
